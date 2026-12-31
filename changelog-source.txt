@@ -4,23 +4,42 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
-## Version 1.99.22 (2026-12-29)
+## Version 1.99.22 (2026-12-31)
 
-### Maps, Environment & Foliage
+### Dedicated Servers, Networking & Session Stability
+
+- Rolled out the new **18-server dedicated layout**: two rotating all-map servers (**PVP — ALL MAPS & MODES** across Uplink, Sabotage, and Skirmish; **CO-OP — ALL MAPS** across Crosstown, Bridge, and Drydock), **Proving Ground**, plus 15 dedicated per-map × per-mode servers.
+- Added an empty-server 10 Hz sleep idle throttle so idle dedicated servers use minimal CPU and immediately return to 60 Hz when a player connects.
+- Fixed the Crosstown NGO `ClientLoadedSynchronization` scene-sync disconnect during map rotations by deferring duplicate `NetworkManager` cleanup until after NGO sync completes.
+- Added a `"RETURNING TO LOBBY..."` transition message when leaving a match, live XP/profile updates without restarting, automatic vehicle unseating on round/match restart, and hidden collision-proxy (`COL_`) meshes on held and dropped weapons.
+
+### Maps, Environment, PBR Materials & Props
 
 - Added `MOUT_Drydock` and `MOUT_Theater20k` with Reaper strike stations, Drone Ops posts, and 6 km × 6 km terrain.
-- Wired multi-variant Blender 5.2 foliage FBXs (`Assets/Art/Models/Foliage/*.fbx`) into `Theater20kBuilder` and `BridgeFlora`, replacing legacy corridor trees and procedural tree, bush, and log meshes.
+- Wired multi-variant Blender 5.2 foliage FBXs (`Assets/Art/Models/Foliage/*.fbx`) into `Theater20kBuilder` and `BridgeFlora`, replacing legacy corridor trees and procedural tree/bush/log meshes, and excluded Trailhead Cabin and Drone Ops posts from Bridge foliage placement.
+- Tuned `MOUT_Drydock` daylight exposure and indirect lighting to remove overexposed whitewash, and applied shared weathered concrete PBR materials to Bridge roadblocks and barriers.
 - Fixed `MOUT_Theater20k_Sky.asset` HDRP VolumeProfile serialization (`VisualEnvironment`, `PhysicallyBasedSky`, `Fog`, `Exposure`, `HDAdditionalLightData`), bumped terrain tile resolution to `257` / `256` (`3.9 m` per texel), and converted `BuildWoodenShed` / `BuildShippingContainer` into hollow enterable structures.
-- Wired `prop_cargo_lorry.fbx`, `prop_civilian_bus.fbx`, and `prop_quay_bollard_barrier.fbx` into `DrydockEnvironmentArchitect` and `Theater20kSectorBuildings`.
-- Merged `MapScreen` label filtering, Farrier primary loadout restriction, `DoorDirector` crosshair raycast, Bridge/Crosstown architectural fixes, and interior debris refinements.
+- Integrated shared building/vehicle PBR textures (102 materials across painted metal, rubber, masonry, concrete, wood face/end-grain, and sheet goods), fuel drums with fluid/paint label variants, rotary drum pump, plastic drums, Jerry cans, wooden forklift pallets, cargo lorry, civilian bus, and quay bollards.
 
-### Tutorial, Controls, Vehicles, Weapons & Observation
+### Weapons, Throwables & Vehicles
 
-- Overhauled the Tutorial into a walled 6-bay compound with controller-friendly movement checks, 60-second scored range reset, Bay 5/6 role stations, and sequential Phase 2 Proving Ground stages for Marksman/Spotter, the Drayman course, and Larkspur handling.
-- Added a 6-page Loadout Wizard with flush chest armor and arms-down preview pose, overhand/underhand/cook grenade flow, `1–6` and `Hold C` vehicle seat selection, Larkspur `H` Altitude Hold, dynamic rope-safe door gunners, Impact drone mouse smoothing, and mag-in-hand reload.
-- Overhauled Drayman and Larkspur interiors and exteriors and aligned Sparrow/Farrier grips and magazines.
-- Enabled all roles to place, rotate, and relocate sensor cameras on walls, ceilings, and floors with teammate pickup owner notifications.
-- Added night lighting, UI, headshot, and armor-break sound effects, plus expanded audio and graphics settings.
+- Integrated 15 rigged weapons (five actions each), 47 rebuilt generic attachment families, and 14 rebaked weapon texture families.
+- Exported all 4 realistic throwable prototypes (Frag, Flashbang, Smoke, Incendiary), added `4`/mouse-wheel cycling with swap animation, fixed `1`/`2` weapon switchback after equipping a grenade, added visible flashbang detonation cues with wider blind reach, and enlarged/thickened smoke grenade clouds.
+- Pushed Lewis's first-person pistol grip and ADS relief further from the camera, fixed ADS looking-down weapon clipping, aligned Sparrow/Farrier magazines, and added right-mouse-button zoom for the Drayman roof gunner.
+- Overhauled Drayman and Larkspur interiors and exteriors, added `1–6` and `Hold C` vehicle seat selection, Larkspur `H` Altitude Hold, and rope-safe door gunners.
+
+### Drones, Observation, HUD, Audio & Rules
+
+- Fixed magenta HDRP materials on Sensor Camera `[5]` placement previews and Bomber drone bombs.
+- Improved Tether drone gimbal view (hiding the drone's own belly/rotors while watching) and enlarged its destructible hitbox; added `Left Shift` speed boost for Impact and Bomber drones; switched Impact drone altitude from mouse-Y to keyboard (`Space`/`Ctrl`).
+- Made the seated operator visible in the Drone Ops self-monitoring camera and suppressed drone static/scanlines while the Tactical Map (`M`) is open.
+- Made the Uplink top-center objective card more compact, fixed Tactical Map filter toggle labels (`PLACES`, `COURSE`, `LABELS`), gave Drone/Spotter map marks a distinct cyan pin with a map legend entry, and hid the `SENSOR CAMERAS` prompt while seated in vehicles.
+- Restricted Uplink laptop hacking to the front (screen) side within `2.0 m`, scaled footstep volume by stance/speed (loud running, normal walking, quiet crouching), raised the safe fall height to `3.0 m` (eliminating crate-drop damage/bleed), and set the Sabotage round timer to 15 minutes.
+
+### Tutorial & Loadout Workshop
+
+- Overhauled the Tutorial into a walled 6-bay compound with controller-friendly movement checks, 60-second scored range reset, Bay 5/6 role stations, opened the Bay 3 → Safe Exit Hallway passage to Bay 4, closed the Bay 3 entry divider gap, and added sequential Phase 2 Proving Ground stages.
+- Added the 6-step Loadout Workshop (`ROLE`, `PRIMARY`, `SECONDARY`, `GRENADES`, `ARMOR`, `SUMMARY`) with flush chest armor, uniform camo tinting, Farrier secondary support, and 3D throwable previews.
 
 ## Version 1.99.21 (2026-12-05)
 
@@ -33,25 +52,6 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Audio
 
 - Replaced suppressed pistol take 2 with the user-approved, shorter-tail variation.
-
-## Version 1.99.20 (2026-12-30)
-
-### VFX and UI art
-
-- Added a stable gameplay FX manifest covering muzzle variants, tracers, armor/flesh/dirt/wood/concrete/metal impacts, ricochets, fragmentation/flash/smoke grenades, door/window/weak-wall breaches, and triage, spotting, drone, and scope-rangefinder feedback hooks.
-- Added the first-party STRONGPOINT gameplay icon atlas source and a 48-entry ID-addressed registry covering weapons, attachments, ammunition, armor/gear, roles, gadgets, throwables, objectives, map markers, status/damage, weapon states, and scope controls.
-- Added EditMode structural tests for FX material coverage, bounded particle budgets, icon category coverage, stable IDs, and atlas-grid regions.
-
-### Modular armor and character customization
-
-- Added data-driven modular choices for helmets, eyewear, face covers, helmet rail accessories,
-  ear protection, face shields, carriers, front/back/side plates, pouches, belts, gloves, pads,
-  boots, backpacks and comms.
-- Added named wearable sockets, first-party body-base compatibility, armor-id compatibility, and
-  tint/camouflage variant metadata with validator coverage.
-- Recorded the art-readiness boundary in `docs/armor-modularity-audit.md`: the new records are
-  data-ready, while the existing placeholder model reference remains blocked on dedicated wearable
-  meshes and a two-base fit review.
 
 ## Version 1.99.19 (2026-10-25)
 
