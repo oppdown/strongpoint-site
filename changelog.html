@@ -68,6 +68,127 @@
     </ul>
   </article>
 
+  <article class="release">
+    <h2>Version 1.99.17</h2>
+    <div class="date">23 October 2026</div>
+    <ul>
+      <li>Refined first-person gloves, sleeves, shoulder placement, shotgun support-hand reach, pistol stance, aiming, and reload presentation.</li>
+      <li>Moved the ground-vehicle turret sights into the correct aiming band.</li>
+      <li>Restored the scope mirage effect after the HDRP camera-copy change.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.16</h2>
+    <div class="date">23 October 2026</div>
+    <ul>
+      <li>Furnished the first Crosstown and Bridge interiors with authored rooms, furniture, and collision.</li>
+      <li>Reduced video-memory use and improved frame pacing on weaker graphics settings through texture streaming and distance-aware furnishing.</li>
+      <li>Made dedicated servers steadier by reducing out-of-view simulation work and sending weapon drops and magazine state as smaller updates.</li>
+      <li>Fixed door passage, dragged-body pacing, texture-tier persistence, and the spotter bullet-trace render.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.15</h2>
+    <div class="date">20 October 2026</div>
+    <ul>
+      <li>Introduced the first furnished-room art pack for Crosstown and the Bridge.</li>
+      <li>Added Low, Medium, and High furnishing quality behavior with texture budgets, hero-atlas rules, and distance culling.</li>
+      <li>Repaired ambient-occlusion mask maps across the first prop sets so rooms and supply props shade consistently.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.14</h2>
+    <div class="date">17 October 2026</div>
+    <ul>
+      <li>Added rotating UPLINK and CO-OP servers that move between Crosstown and the Bridge after a match.</li>
+      <li>Added round clocks, rotation notices, automatic rejoin attempts, empty-server advancement, and clear failure states.</li>
+      <li>Validated rotation files before service so an invalid map, mission, or mode stops with an actionable reason.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.13</h2>
+    <div class="date">15 October 2026</div>
+    <ul>
+      <li>Rebuilt the Bridge buildings from authored architectural plans with open floors, proper stairs, rooms, windows, entrances, and doors.</li>
+      <li>Added a cover pass with barriers, containers, crates, logs, boulders, and vehicle wrecks while preserving a drivable lane.</li>
+      <li>Added building and cover audits to catch missing doors, blocked stairs, thin walls, and excessive sightlines.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.12</h2>
+    <div class="date">14 October 2026</div>
+    <ul>
+      <li>Framed bridge doorways and windows so doors fit their openings and hinges clear their jambs.</li>
+      <li>Closed wall gaps, restored stair walls, and ensured roofs, ladders, and other structural pieces rest on valid geometry.</li>
+      <li>Added builder and audit coverage for door fit, wall continuity, roof support, stair landings, and ladder placement.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.11</h2>
+    <div class="date">14 October 2026</div>
+    <ul>
+      <li>Added a full prone stance with crawl movement, stance transitions, weapon handling, reduced recoil, and appropriate view height.</li>
+      <li>Added prone body presentation, hit-zone alignment, sound behavior, and tutorial guidance.</li>
+      <li>Blocked prone where it would be unsafe or invalid, including ladders, seats, steep ground, and active carry or treatment actions.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.10</h2>
+    <div class="date">12 October 2026</div>
+    <ul>
+      <li>Added server-verified account identity tokens so the server, rather than the client, owns the account identity for a connection.</li>
+      <li>Guests can still play when they have no valid token, but they cannot earn progression or claim another account.</li>
+      <li>Added rotating public-key retrieval, replay protection, account-ban consistency, and entitlement plumbing for future features.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.8</h2>
+    <div class="date">12 October 2026</div>
+    <ul>
+      <li>Added a readable Medic drag animation for the casualty and the Medic, with procedural grip, posture, and pace.</li>
+      <li>Added scrape, grab, impact, and exertion audio that follows the dragged body's movement.</li>
+      <li>Captured and verified the drag presentation from side, three-quarter, close, stopped, and moving views.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.7</h2>
+    <div class="date">12 October 2026</div>
+    <ul>
+      <li>Added a helicopter audio diagnostic that distinguishes a quiet aircraft from a broken or missing audio source.</li>
+      <li>Fixed dropped weapons so magazines and bipods settle on the ground instead of hovering or clipping into it.</li>
+      <li>Hardened input restoration in the full test run so the weapon-drop action remains available after input resets.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.6</h2>
+    <div class="date">12 October 2026</div>
+    <ul>
+      <li>Added reusable ammo boxes to Crosstown streets and yards.</li>
+      <li>Hold the use key at a ready box to refill spare magazines and grenades; boxes cool down and return instead of being consumed.</li>
+      <li>Added minimap and compass indicators, class-cap handling, and mode restrictions for ammo-box resupply.</li>
+    </ul>
+  </article>
+
+  <article class="release">
+    <h2>Version 1.99.5</h2>
+    <div class="date">12 October 2026</div>
+    <ul>
+      <li>Added enemy weapon drops and player weapon swapping, including magazine state, pickup prompts, a rebindable drop action, and cleanup limits.</li>
+      <li>Added searchable bodies with seeded enemy supplies and recovery of a defeated player's spare magazines and throwables.</li>
+      <li>Added clear interaction progress, fit checks, and feedback when a recovered item cannot be used by the current loadout.</li>
+    </ul>
+  </article>
+
   <footer>
     <a href="index.html">Strongpoint home</a> &middot; <a href="privacy.html">Privacy policy</a> &middot;
     Contact: <a href="mailto:philliphinsley@gmail.com">philliphinsley@gmail.com</a>
