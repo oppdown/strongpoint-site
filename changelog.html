@@ -15,6 +15,7 @@
   .source { margin: 28px 0; }
   .release { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin: 24px 0; }
   .release h2 { margin: 0; font-size: 27px; }
+  .date-heading { color: var(--muted); font-size: 0.62em; font-weight: 400; letter-spacing: 0.02em; white-space: nowrap; }
   .release h3 { color: var(--accent); font-size: 17px; margin: 24px 0 6px; }
   .release h4 { color: var(--text); font-size: 16px; margin: 18px 0 5px; }
   .date { color: var(--muted); font-size: 14px; margin-top: 2px; }
@@ -82,7 +83,7 @@
       let match;
       if ((match = line.match(/^## Version (.+?) \((\d{4}-\d{2}-\d{2})\)$/))) {
         closeRelease();
-        html += `<article class="release"><h2>Version ${inlineMarkdown(match[1])}</h2><div class="date">${formatDate(match[2])}</div>`;
+        html += `<article class="release"><h2>Version ${inlineMarkdown(match[1])} <span class="date-heading">— ${formatDate(match[2])}</span></h2>`;
         inRelease = true;
       } else if ((match = line.match(/^### (.+)$/))) {
         flushParagraph(); closeList();

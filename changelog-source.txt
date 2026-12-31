@@ -74,7 +74,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - The loadout screen can switch between the primary and secondary weapon to configure each weapon's compatible attachments. Secondary choices are saved independently; older loadouts continue to use their role's authored secondary kit until changed.
 - A Spotter's server-validated rangefinder point is shared through the friendly mark channel for teammates' HUD, minimap and map. The paired shooter's precision mark remains separate, and opposing teams do not receive the friendly mark.
 - PROVING GROUND's map and minimap identify its named places. The map screen supports drag panning, wheel zoom and Home reset; major place names take priority over short tags when labels are crowded.
-- Refitted Bombard, Lanner and Tine hand poses from the current MOD6 capture and weighted the fitting score toward the worst pose, keeping the focused capture within the existing 2.5 cm glove limit.
+- Refitted Bombard, Lanner and Tine hand poses from the current mod6 capture and weighted the fitting score toward the worst pose, keeping the focused capture within the existing 2.5 cm glove limit.
 
 
 - Seated in vehicles he has his own presentation so he fits without being small: hips 0.26 m lower in the DRAYMAN's four cabin seats and 0.10 m lower in the LARKSPUR, legs kept within reach so the knees bend (helmet tops 1.85 m in the DRAYMAN under a 1.90 m roof; 2.14 to 2.15 m at the LARKSPUR controls under the 2.19 m glass). In the DRAYMAN only his head and neck show in the windows.
@@ -208,7 +208,7 @@ A solo bot stood at the Bank's west vestibule (-59.4, 0.1, 20.4) for about 700 s
 - The owner's complaint ("double doors inside single doorways") was the bridge: since 1.99.13 every doorway, the stairs' and the WCs' included, had a pair of 0.70 m leaves in a 1.4 m opening. Now a room, stair or core doorway is a 1.1 m hole with a 5 cm frame and ONE 1.00 m leaf (Crosstown's D100); a relay room's door is a 1.1 m leaf in a 1.2 m hole; only the 24 street entrances are pairs, two 1.00 m leaves in a 2.1 m hole (they were 2.4 m with 1.15 m leaves). Crosstown already hangs single leaves in single doorways and pairs only in 1.8 to 2.1 m entrances; nothing else hangs doors.
 - Leaves: 772 to 410 (359 single leaves and 24 entrance pairs in the six buildings, 3 in the cabin). The rebuilt scenes log `doors: 410 leaves, 24 pairs`, 983 framed openings, 13,415 cover points each. Generator: `bridge_design.py` / `bridge_cabin.py` write single leaves (`add_door_single`), `bridge_validate.py` holds 1.0 m (relay 1.1 m) clear and passes all six buildings and the cabin; `ship_bridge_plans.py` no longer rewrites a `.meta` (each run gave every shipped plan a new GUID).
 - Tests follow: `BridgeAuditTests` and `BridgeBuildingPlanTests` count 407 + 3 leaves and 24 pairs (only a `DE` entrance is paired); `BridgeDoorLoadHostedPlayTests` asserts 410. New editor tool `BridgeDoorCapture` (eye-height stills of the doorways).
-- Not yet verified at the time of writing: the EditMode and PlayMode runs on the rebuilt scenes and the door-load figures (the MOD6 test machine's Unity licence failed for every job after 20:15 on 21 October).
+- Not yet verified at the time of writing: the EditMode and PlayMode runs on the rebuilt scenes and the door-load figures (the mod6 test machine's Unity licence failed for every job after 20:15 on 21 October).
 
 ### Dev kit: refill throwables (F8)
 
@@ -230,7 +230,7 @@ Furnished rooms, the quality tiers and gates that go with them, and the second a
 
 - The fixed views of the frame-time gate stay unfurnished so that they stay comparable with earlier releases: `HdrpPassProbe` now hides every `furn_*` object (the furnishing pilot's pieces) in a `-perfviews` or `-perfmem` run unless `-perffurn on` is given, and the report names the setting. The existing job scripts and `Compare-PerfCaptures.ps1` are unchanged.
 - New furnished views (`Tools/second-machine/furnished-views.json`, run with `-perffurn on -hdrpposes ... -perfpath ...`): `furn-interior` (the first-floor flat's bedroom in NE-A from its door), `furn-street` (the Boulevard and east cross street junction, four furnished buildings in range) and a 20 s walk through the flat. `FurnishedViewsTests` holds them inside those rooms and streets and pins the existing views unchanged.
-- `Tools/second-machine/Compare-FurnishedViews.ps1` reports frame mean/p99, GPU mean/p99 and peak working set per tier in a 'furnished views' table against `docs/perf/baselines/furnished-<version>.json` (the first run records the baseline and is report-only; later runs fail above +10%, `FURNISHED_FAIL`; the working-set contract budgets hold on the furnished memory run too; a frame mean over 16.6 ms at those views is flagged, not failed). The job samples the GPU for other load (MOD6's GPU was shared with a miner when this was measured: the same release read 2.6 times slower) and the gate refuses to compare a shared run with a clean baseline or the reverse (`FURNISHED_INCONCLUSIVE`). Self-test: `Test-Compare-FurnishedViews.ps1`. First baseline `docs/perf/baselines/furnished-1.99.15.json` (recorded with MOD6's GPU shared with a miner: re-record it with the GPU idle) and the write-up `docs/perf/2026-10-19-furnished-gate.md`. Queue job template: `Tools/second-machine/jobs/furnished-gate-template.ps1`.
+- `Tools/second-machine/Compare-FurnishedViews.ps1` reports frame mean/p99, GPU mean/p99 and peak working set per tier in a 'furnished views' table against `docs/perf/baselines/furnished-<version>.json` (the first run records the baseline and is report-only; later runs fail above +10%, `FURNISHED_FAIL`; the working-set contract budgets hold on the furnished memory run too; a frame mean over 16.6 ms at those views is flagged, not failed). The job samples the GPU for other load (mod6's GPU was shared with a miner when this was measured: the same release read 2.6 times slower) and the gate refuses to compare a shared run with a clean baseline or the reverse (`FURNISHED_INCONCLUSIVE`). Self-test: `Test-Compare-FurnishedViews.ps1`. First baseline `docs/perf/baselines/furnished-1.99.15.json` (recorded with mod6's GPU shared with a miner: re-record it with the GPU idle) and the write-up `docs/perf/2026-10-19-furnished-gate.md`. Queue job template: `Tools/second-machine/jobs/furnished-gate-template.ps1`.
 - `Publish-Release.ps1` requires `FURNISHED_PASS` from `results/<version>/furnished/furnished-gate.log` once a baseline is committed (report-only before that; `-SkipFurnishedGate` overrides); `PERF_GATE_PASS` and `PERFMEM_PASS` stay required. Runbook: `docs/runbooks/second-machine.md` 1.7.
 
 ### Furnishing quality tiers: texture streaming, hero atlases by tier, furniture cull and shadow distance (ADR 0124)
@@ -244,9 +244,9 @@ Furnished rooms, the quality tiers and gates that go with them, and the second a
 
 - The shared bake driver returned G = 0 over blast-dent floors and whole hidden islands of the HDRP mask maps. `mask_pack` in `dp_bake.py`, `bs_bake.py`, `ls_bake.py`, `lk_bake.py` and `sn_bake.py` now floors G with a soft maximum (0.35); the existing masks of MasonryWall, PartitionWall, ConcreteColumn, SupplyCrates, OfficeDesk, BedSet, SanitarySet, LivingSet and LockerSet were repaired without a rebake by `ao_repair.py` (disc fill, 0.35 floor on faces visible from outside, 0.15 on enclosed faces from ray-test visibility maps; only the G channel changes). Measurements, floors and before/after stills: `docs/decisions/0123-zero-occlusion-mask-maps.md`.
 
-### Outside watcher for likux01
+### Outside watcher for Linux Box
 
-- `Tools/ops/Watch-Likux01.ps1`, run every 2 minutes on MOD6 by a SYSTEM scheduled task (`Install-OutsideWatcher.ps1`), alerts the owner on Discord when likux01 (ping and ssh), the stats service, the download page, the update manifest or any of the five game servers (a UDP probe, and heartbeat age when a session token is supplied) is down: one ALERT after two bad checks, one RESOLVED, no repeats, one message for a whole-host outage; a failed send is retried and the checker's own failures are logged and exit non-zero. Tested against a fake likux01 (`Test-Watch-Likux01.ps1`, 44 assertions). Runbook: `docs/runbooks/outside-watcher.md`.
+- `Tools/ops/Watch-LinuxBox.ps1`, run every 2 minutes on mod6 by a SYSTEM scheduled task (`Install-OutsideWatcher.ps1`), alerts the owner on Discord when Linux Box (ping and ssh), the stats service, the download page, the update manifest or any of the five game servers (a UDP probe, and heartbeat age when a session token is supplied) is down: one ALERT after two bad checks, one RESOLVED, no repeats, one message for a whole-host outage; a failed send is retried and the checker's own failures are logged and exit non-zero. Tested against a fake Linux Box (`Test-Watch-LinuxBox.ps1`, 44 assertions). Runbook: `docs/runbooks/outside-watcher.md`.
 
 ### Art pack fix pass: bed set and living set (owner review 2026-10-19)
 
@@ -282,7 +282,7 @@ Owner's request: the `uplink` and `bridge` servers become one UPLINK server (por
 - **Wire: one addition, the named message `sp.rotate`** (server to client: kind 1 the notice, kind 2 the round clock). A named message is not in the netcode configuration hash, so no client is refused for it and a client without it ignores it; `WireGeneration` is not changed by this work.
 - **Install, migration, rollback and the soak plan** are in `docs/runbooks/rotating-servers.md`; the design is ADR 0120; `dedicated-server.md` and ADRs 0033, 0062 and 0089 have addenda. Strings are in `strings_en_rotation.asset`.
 - **Tests:** EditMode `RotationTests` (the file and its refusals, the exit-code and state rules, the state machine, the clock and the limit, the flags, the client's rules and schedule, the message on the wire, that the example files, the unit and the mission table agree with the code and the scenes); `Tools/server-rotation/test-rotation-wrapper.sh` (51 checks against a stand-in server,
-  run on the dev machine and on likux01); PlayMode `RotationHostedPlayTests` and, with a player build, `RotationEndToEndPlayTests`.
+  run on the dev machine and on Linux Box); PlayMode `RotationHostedPlayTests` and, with a player build, `RotationEndToEndPlayTests`.
 
 ### Also in 1.99.14: relays, art pack, and more
 
@@ -328,7 +328,7 @@ The network format is `WireGeneration` 0x0061 (the rebuilt Crosstown doors chang
 
 ### Crosstown is built from the proposal's plans (ADR 0116, ADR 0111 items 1 to 6 and 8 to 10)
 
-The scene was rebuilt through the builders on MOD6 from the 22 plans of `docs/proposals/architecture/crosstown/plans/proposed`, shipped as data. Measured before and after in `docs/perf/2026-10-16-crosstown-rebuild/`.
+The scene was rebuilt through the builders on mod6 from the 22 plans of `docs/proposals/architecture/crosstown/plans/proposed`, shipped as data. Measured before and after in `docs/perf/2026-10-16-crosstown-rebuild/`.
 
 - **Plans as data.** `Tools/architecture/ship_crosstown_plans.py` copies the plans to `Assets/Content/Resources/CrosstownPlans/` (a test holds them equal to the proposal); `CrosstownPlans`, `CrosstownPlanJson` and `CtPlan` read them;
   `CrosstownInteriors.For` returns their rooms and doorways (the old generator is `LegacyFor`). `CrosstownBuilder.Plans.cs` builds every storey: rooms sized to the footprint, closed wall runs cut round their openings (`WallPieces`),
@@ -370,7 +370,7 @@ The scenes changed (door ids, rooms, props), so a 1.99.12 client cannot play on 
 
 ### The bridge buildings are built from the proposal's plans (ADR 0115, ADR 0111 items 7 to 10)
 
-Both bridge scenes were rebuilt through the builders on MOD6 from the architecture proposal's tier B plans, which are now shipped as data. Measured before and after (`docs/perf/2026-10-15-bridge-rebuild/`):
+Both bridge scenes were rebuilt through the builders on mod6 from the architecture proposal's tier B plans, which are now shipped as data. Measured before and after (`docs/perf/2026-10-15-bridge-rebuild/`):
 
 - **Plans as data.** `Tools/architecture/ship_bridge_plans.py` copies each `plans/proposed/<Name>.full.json` to `Assets/Content/Resources/BridgePlans/`; `BridgeBuildingPlan.For` loads it with `BridgePlanJson` (the 1.99.12 generator stays as `LegacyFor` for the tests that compare). A test holds the shipped files equal to the proposal's.
 - **Two stairs a wing, every storey open.** Each wing has a stair block and a 2.4 m lobby at each end with the street entrance in the lobby, a 2.0 m corridor and two or three rooms a floor: 408 rooms, halls and lobbies on 3 to 6 storeys instead of 4 rooms on 2 to 3. Every storey is open (`BridgeBuilding.HollowFloors` equals `Floors`); the fake window panes on the sealed storeys are gone. Columns and piers are built. Roof turrets, the clock tower, flue stacks and dormers come from the plan's roof features.
@@ -432,7 +432,7 @@ The network format is `WireGeneration` 0x005F (the Bombard launcher round), so 1
 
 ### Doors fit their frames, walls close, roofs and ladders rest on something (ADR 0112)
 
-Step 1 of the architecture build order: the faults that need no redesign, fixed in the builders and the geometry they cut, the three scenes rebuilt through them and audited again on MOD6. Room
+Step 1 of the architecture build order: the faults that need no redesign, fixed in the builders and the geometry they cut, the three scenes rebuilt through them and audited again on mod6. Room
 layouts, stairs and storeys are unchanged. Measured before and after counts per category: `docs/proposals/architecture/doorfit-before-after.md`.
 
 - **Doors close their doorways (both bridge maps).** The 104 interior doors were 126 x 213 cm leaves in 140 x 220 cm holes with no frame anywhere: 7 cm of air at each side and 6 cm at the head.
@@ -587,7 +587,7 @@ The Assault is the default class every new player gets, and its ability and gadg
 Wire (no `WireGeneration` change on this branch; the bump rides with the merge): on the player, `NetworkVariable<double>` x2 (`_steadyUntil`, `_steadyReadyAt`), `NetworkVariable<byte>` (`_boxCharges`),
 `NetworkVariable<DeployedBox>` x2; RPCs `AssaultKitRpc(byte)` (owner to server) and `AmmoBoxResultRpc(byte, int)` (server to owner); the world can loses `NetworkVariable<double> _readyAt`.
 
-Verified by, all run on MOD6: `AssaultRulesTests` (31) and `AmmoBoxRulesTests` (20) in EditMode, the whole EditMode suite (2917 passed); PlayMode `AssaultKitHostedPlayTests` (3: the measured kick and bloom per round
+Verified by, all run on mod6: `AssaultRulesTests` (31) and `AmmoBoxRulesTests` (20) in EditMode, the whole EditMode suite (2917 passed); PlayMode `AssaultKitHostedPlayTests` (3: the measured kick and bloom per round
 without and with Steady are 0.942 and 0.471 degrees and 0.130 and 0.065, the sights come up in 0.229 s and 0.138 s, the sway is 40 per cent frame by frame; the box is set down, refills an emptied reserve twice, the second
 charge works, the third is refused, the first expires at 90 s; death clears it and a new life starts full, in Sabotage), `AssaultKitSidesPlayTests` (1, two remote clients: an enemy is refused, a teammate and the owner
 are served), `AmmoBoxHostedPlayTests`, `AmmoBoxFreeRoamHostedPlayTests` and `AmmoBoxCompassPlayTests` (4: a can used twice in a row), and 102 PlayMode tests in the classes that touch weapons, sights, the HUD, the
@@ -1339,7 +1339,7 @@ version changes: a 1.97 client is refused by a 1.98 server.
   drawn smoothly". The final settle no longer counts several seconds of traffic as the worst second, and up to three
   resends pass the resend check. Headless clients load textures without their top mips, run two job workers and unload
   what nothing holds; with `-leanassets` (load tests) they also drop the drawn meshes, 485 MB a bot against 1,140, so
-  50 bots fit in MOD6's memory (`-memreport`, `-nolean`). The WAN gate gains a loss and jitter pass on the new `lossy`
+  50 bots fit in mod6's memory (`-memreport`, `-nolean`). The WAN gate gains a loss and jitter pass on the new `lossy`
   line (100 ms round trip, 0 to 100 ms each way, 3% loss), run for players of 1.98.0 and later; a shipping player may run
   the simulator only headless. The protocol version changes: a 1.97 client is refused. It builds on the
   corpse-layer fix below. Details: `docs/perf/2026-10-03-netcode-quality.md`.
@@ -1363,7 +1363,7 @@ version changes: a 1.97 client is refused by a 1.98 server.
   in the steps before them. Details: `docs/perf/2026-10-02-reconcile-corrections.md`.
 - **Parallel test runs no longer share UDP ports (tests only).** Two editors on one machine could both bind 7777 and
   take each other's packets. In an editor started with `STRONGPOINT_TEST_PORT_OFFSET`, every hosted session binds that
-  many ports higher (slot A 0, B +1000, MOD5 +2000); player builds ignore it.
+  many ports higher (slot A 0, B +1000, mod5 +2000); player builds ignore it.
 
 ### Changed (1.98.0)
 
@@ -1374,7 +1374,7 @@ version changes: a 1.97 client is refused by a 1.98 server.
 ### Known issues (1.98.0)
 
 - **A 1.97 client cannot join a 1.98 server** (the protocol version changed with ADR 0058). Update both ends.
-- **No two-human playtest yet** of the new netcode or of Signals/EW. The netcode figures are from bots on MOD6 and on
+- **No two-human playtest yet** of the new netcode or of Signals/EW. The netcode figures are from bots on mod6 and on
   simulated lines; Signals/EW is verified by the hosted tests only. There is no voice audio: push-to-talk only shows
   who is transmitting.
 - **Signals/EW's busy bandwidth reads 0 B** in its cost test's 5 s windows, which is not plausible for a jammer, a spoof,
@@ -1385,7 +1385,7 @@ version changes: a 1.97 client is refused by a 1.98 server.
   server's own step since ADR 0058. Found through the Signals test's input pump; not new in 1.98.
 - **`LeaveToFrontEndPlayTests` failed once when run after other classes in the same editor**: its first host could
   not bind its port, which an earlier class in that editor still held. It passes alone and in quiet reruns. A test
-  isolation leak between classes, not between the two MOD6 slots (the slots now bind separate ports, seen on MOD6).
+  isolation leak between classes, not between the two mod6 slots (the slots now bind separate ports, seen on mod6).
   `CrouchRemoteClientPlayTests` failed once in the same plain shard (the client "walked" 10.6 m/s) and passed in the
   quiet rerun; it failed the same way in 1.97.0's parallel run.
 - See `docs/perf/2026-10-03-release-1.98.0-tests.md`.
@@ -1414,22 +1414,22 @@ that does not announce, and a game that does not ask, behave exactly as before.
   reason instead of throwing.
 - **Tests:** 45 new EditMode tests (`ServerBrowserTests`, `ServerAnnounceTests`), including the announcer's client against a
   local listener standing in for the service.
-- **Deployment text** for one systemd instance per mode on likux01 is in `docs/runbooks/dedicated-server.md`. Nothing is
+- **Deployment text** for one systemd instance per mode on Linux Box is in `docs/runbooks/dedicated-server.md`. Nothing is
   installed by this change, and the service has not been restarted with a key.
 
 ## 1.97.0
 
-1.97.0 adds anti-aliasing on every tier and half-resolution SSGI on High (gfx197), the HDRP pass probe and the
+1.97.0 adds anti-aliasing on every tier and half-resolution SSGI on High (mod6), the HDRP pass probe and the
 fixed-view frame-time gate (hightier), datalink hazard zones, the LARKSPUR helmet display and door guns (ADR 0056),
 the minimap (ADR 0055), and the fire-team test fix (9de5fb1).
 
 ### Added (1.97.0)
 
-- **Anti-aliasing on every tier (gfx197).** The player camera never had HDRP's camera component, so the game shipped
+- **Anti-aliasing on every tier (mod6).** The player camera never had HDRP's camera component, so the game shipped
   with no anti-aliasing. The world camera now uses TAA at the tier's quality, with stronger rejection of motion
   ghosting. Scopes switch to SMAA while raised, and the drone and observation headsets use SMAA. High traces SSGI at
   half resolution, with no visible change. Release players have frame timing stats on, at no measurable cost.
-  Details: `docs/perf/2026-10-02-gfx197-aa-ssgi.md`.
+  Details: `docs/perf/2026-10-02-mod6-aa-ssgi.md`.
 - **Datalink hazard zones, the LARKSPUR helmet display and door guns (ADR 0056).** Air support calls, attack drones
   and enemy fire in team modes now put hazard zones on their own side's datalink only. Zones show on the map, on the
   compass tape, on the minimap and in the pilot's helmet display. Entering a zone, or heading into one, gives a
@@ -1456,7 +1456,7 @@ the minimap (ADR 0055), and the fire-team test fix (9de5fb1).
 
 ### Changed (1.97.0)
 
-- **The release frame-time gate uses the fixed views (gfx197).** `Compare-PerfCaptures.ps1` reads the `-perfviews`
+- **The release frame-time gate uses the fixed views (mod6).** `Compare-PerfCaptures.ps1` reads the `-perfviews`
   reports, two interleaved rounds per tier of this build and of a baseline player captured in the same session, and
   fails above +10% on the overall frame mean and p99 and GPU mean and p99, and on each view's frame mean and GPU p99.
   The bot capture stays, for information only. Runbook: `docs/runbooks/second-machine.md` 1.7.
@@ -1469,11 +1469,11 @@ the minimap (ADR 0055), and the fire-team test fix (9de5fb1).
   frame of a match for about 3.8 s. Opening the map (M) first still draws it at once, as before.
 - **The intermittent fire-team and Cold Open solo tests (9de5fb1).** Test harness only: the fire-team test now
   chooses its hiding place by the enemies' own sight rule with a 1 m margin, and the test bot closes in when a hunt
-  stops short behind a wall. Fire team 50/50 on MOD6 (was 7/12), Cold Open solo 21/21.
+  stops short behind a wall. Fire team 50/50 on mod6 (was 7/12), Cold Open solo 21/21.
 
 ### Performance notes (1.97.0)
 
-- On MOD6 at the fixed views (gfx197's measurement), High drops from 12.3 / 17.3 ms (frame mean / p99) to
+- On mod6 at the fixed views (mod6's measurement), High drops from 12.3 / 17.3 ms (frame mean / p99) to
   8.9 / 15.1, and GPU p99 from 16.9 to 12.8, with AA on. TAA costs 0.13 to 0.29 ms of GPU depending on tier, and Low
   and Medium are within 1.3% of 1.96.0.
 - Helmet display 0.12 ms a frame while flying; datalink 0.003 ms a frame; minimap 0.015 ms update and 0.064 ms canvas
@@ -1483,14 +1483,14 @@ the minimap (ADR 0055), and the fire-team test fix (9de5fb1).
 
 - **Not verified by a person in motion:** TAA ghosting, the one-frame smear a respawn or teleport may leave (the TAA
   history is not reset), and the scope's TAA-to-SMAA swap in a full hosted session. The front-end menu camera gets no
-  anti-aliasing. All gfx197 images are stills; measured on MOD6's GPU only.
+  anti-aliasing. All mod6 images are stills; measured on mod6's GPU only.
 - **Door guns, helmet display and hazard zones have had no two-machine playtest.** No commander UI draws or approves
   zones yet (the API exists), the map has no cursor for a map-click request, and co-op's AI fire makes no
   incoming-fire zones.
-- **`DoorGunHostedPlayTests` failed once** in a three-class run on MOD6: the parked LARKSPUR was destroyed ("met the
+- **`DoorGunHostedPlayTests` failed once** in a three-class run on mod6: the parked LARKSPUR was destroyed ("met the
   ground: Crash, sink 0.1 m/s") before the gunner fired, so no round was fired. It passed alone twice (40 of 44 and
   41 of 45 engine hits with the rewind) and in the full run. A possible flake to watch.
-- **Plain PlayMode shards that run side by side on MOD6's two slots interfere.** In the full run, five classes failed
+- **Plain PlayMode shards that run side by side on mod6's two slots interfere.** In the full run, five classes failed
   only there (`LeaveToFrontEndPlayTests` could not bind UDP 7777, which the other slot held; `CrouchRemoteClientPlayTests`,
   `MusicPlayTests`, the rope-slide case of `RiderPosePlayTests`, `SpotterTraceRenderPlayTests`); all five passed in
   a quiet rerun of the same commit. A test-launcher issue, not a game one.
@@ -1534,15 +1534,15 @@ the BODKIN rifle (ADR 0054), and the 1.95.1 load-test record.
   rifle, about 1.4 MOA with match rounds through a 3-15x scope. The MALLET can reach that accuracy with parts but
   cannot be made semi-automatic only.
   - The stats service's code and tests count the new shared kills and spotting credit
-    (`Tools/stats-service/strongpoint_stats.py`); its 84 tests pass. The live service on likux01 is not
+    (`Tools/stats-service/strongpoint_stats.py`); its 84 tests pass. The live service on Linux Box is not
     redeployed in this release (see Known issues).
 
 ### Performance notes (1.96.0)
 
-- **Load test of the 1.95.1 dedicated server** (Windows, licensed, on MOD6): at 12v12 it passes the server frame check
+- **Load test of the 1.95.1 dedicated server** (Windows, licensed, on mod6): at 12v12 it passes the server frame check
   at the 128 fps cap (p99 10.7 to 10.9 ms, 0.06 to 0.08% slow frames, 339 GC collections in 210 s). Upload is 2.9
   Mbit/s of payload, and each client downloads 14.0 KB/s, the same as 1.94.1. Hit agreement is lower than on 1.94.1
-  (83 to 91%), probably because of external ballistics; this was not verified. MOD6 could run at most 25 clients
+  (83 to 91%), probably because of external ballistics; this was not verified. mod6 could run at most 25 clients
   because of its commit limit, so 25v25 was not measured. See `docs/perf/2026-10-02-loadtest-1.95.1.md`.
 
 ### Known issues (1.96.0)
@@ -1550,9 +1550,9 @@ the BODKIN rifle (ADR 0054), and the 1.95.1 load-test record.
 - **`EnemyTacticsHostedPlayTests.AFireTeamTakesCoverSuppressesAndFlanksAStationaryTarget` still fails
   intermittently**, as under 1.95.0. A fix is in progress separately; the test is unchanged.
 - **`ImpactSurfacesHostedPlayTests.TheHostShootsConcreteMetalGlassAndADummyAndHearsEachAsItself` fails when it runs
-  after `ImpactAudioPlayTests` on MOD5.** The round meets a wall (stone or plaster) before the test's dummy. It passes
+  after `ImpactAudioPlayTests` on mod5.** The round meets a wall (stone or plaster) before the test's dummy. It passes
   alone, and it fails the same way on the 1.95.1 code (013cbc3), so it is a test-order problem older than this
-  release. It passed in the 1.95.1 full run on MOD6.
+  release. It passed in the 1.95.1 full run on mod6.
 - **`BallisticsRemoteClientPlayTests.LedRoundsHitAWalkerAt150MetresAndRoundsAtTheBodyMiss` is marginal.** It needs 6
   of 8 led rounds to hit. On 1.96.0 it hit 5 to 8 (6 of 8 runs passed); on 1.95.1, 6 to 7 (3 of 3 passed). The
   spread is similar, but it is a possible new flake to watch. The test is unchanged.
@@ -1724,7 +1724,7 @@ and movement by carried weight (ADR 0052).
 - **The dedicated server no longer stalls at 24 players, and the load test measures what it claims.** This was
   prepared as 1.94.1 and ships here.
   - **Frame pacing:** a dedicated server now paces its own frames. It never waits after a long frame, and it waits
-    busy rather than asleep while a match is loaded. On likux01 a sleeping core ran the network tick at a fifth of its
+    busy rather than asleep while a match is loaded. On Linux Box a sleeping core ran the network tick at a fifth of its
     speed, so a capped 24-player server spent 3 to 7% of the match in frames longer than a step. It now spends 0.1%,
     at the cost of about half a core during a match. An idle server still sleeps, and `-serverpacer engine` puts the
     old cap back.
@@ -1747,7 +1747,7 @@ and movement by carried weight (ADR 0052).
 
 - **`EnemyTacticsHostedPlayTests.AFireTeamTakesCoverSuppressesAndFlanksAStationaryTarget` fails intermittently.**
   - **Symptom:** "nobody fired at where the target was once it was out of sight".
-  - **Not caused by 1.95.0:** on MOD6 the 1.94.0 code fails it 2 of 3 runs, the same rate as 1.95.0.
+  - **Not caused by 1.95.0:** on mod6 the 1.94.0 code fails it 2 of 3 runs, the same rate as 1.95.0.
   - **History:** it also failed before this release's work.
   - **Cause:** after the player hides, the fire team often re-acquires them or takes the hunt report, rather than
     firing at the last contact. This is in the AI's state choice, not the rounds' flight.
@@ -1780,7 +1780,7 @@ and movement by carried weight (ADR 0052).
   - **Required checks:** `wan-gate.ps1` now requires "the match was played", "opposing sides", "the bots fought", and
     per-client "hit registration" and "lag compensation".
   - **Latency:** `-NetsimClient typical` puts one bot on an 80 ms line and keeps the other as a clean control.
-  - **Result:** five of five gates passed on MOD6.
+  - **Result:** five of five gates passed on mod6.
 
 ### Fixed (1.93.0)
 
@@ -1826,7 +1826,7 @@ and movement by carried weight (ADR 0052).
   - **Kill switch:** `-nodevkit` refuses every dev request; use it for public servers.
 - **Per-message traffic accounting.** The WAN test reports every RPC, named message and NetworkVariable delta with
   its delivery, rate and bytes, plus each correction's on-screen size. `-nettrace` logs the same.
-- **MOD6 builds run the WAN test as a release gate** (`wan-gate.ps1`).
+- **mod6 builds run the WAN test as a release gate** (`wan-gate.ps1`).
 
 ### Fixed (1.92.0)
 
@@ -2013,7 +2013,7 @@ and movement by carried weight (ADR 0052).
     faces. The dummies stand on the navmesh along the strafing run's line, and every strike puts down all three.
   - **In the suite:** both self-tests now also run in the PlayMode suite (`SelfTestHostedPlayTests`), and the
     airtest twin asserts 3 of 3 for the strafing run.
-  - **Impact:** the 1.89.0 failures on MOD6 were caused by this and not by the game; a rerun of the same build
+  - **Impact:** the 1.89.0 failures on mod6 were caused by this and not by the game; a rerun of the same build
     passed.
 
 ### Added (1.89.0)
@@ -2113,7 +2113,7 @@ and movement by carried weight (ADR 0052).
 - **Reports reach the team's Discord through the stats service.** The game posts a report to
   `POST /stats/v1/bugreport` with the player's session. The service checks it and posts it to the Discord forum
   channel as a new post named "[version] title", with the screenshot and the log attached. The webhook URL lives only
-  in the service's environment on likux01, never in the game or the repository. Limits: 5 reports per player per
+  in the service's environment on Linux Box, never in the game or the repository. Limits: 5 reports per player per
   hour, 100 a day in all, and 16 MB per request on this route only. Mentions are switched off. A Discord 429 is
   waited out once. With no webhook set, the route answers `503 bug_reports_off` and the form says so. Each report is
   logged in a `bug_reports` table (`bugs list`). A new admin command, `session mint EMAIL`, prints a short-lived
@@ -2182,23 +2182,23 @@ and movement by carried weight (ADR 0052).
 ### Added (1.85.0)
 
 - **Playtest distribution (ADR 0036).** Testers download the game at
-  `https://likux01.taile3c281.ts.net:8443/stats/download/` with their personal invite code. Any valid, unrevoked,
+  `Linux Box download endpoint` with their personal invite code. Any valid, unrevoked,
   unexpired code works, redeemed or not, and downloading never uses it up. Each code gets a personal 24-hour
   download link that resumes, limited to 10 links a day, and wrong codes are rate-limited per address.
 - **Update manifest.** The stats service publishes it at `/stats/updates/stable/version-manifest.json`. The game's
   update check now reads it, and the Updates tab gains **Open download page**. Signed-in players can also download
   through `/stats/v1/download/<file>`.
-- **Release publishing.** `Tools/release/Publish-Release.ps1` zips a build on MOD6, checks its SHA-256 at every hop,
-  publishes it to likux01 keeping the previous release, and can roll back. Downloads are logged, and
+- **Release publishing.** `Tools/release/Publish-Release.ps1` zips a build on mod6, checks its SHA-256 at every hop,
+  publishes it to Linux Box keeping the previous release, and can roll back. Downloads are logged, and
   `downloads list` on the host shows them.
 - **Install notes.** They are in `docs/playtest/INSTALL.md` and online, and include the SmartScreen "More info → Run
   anyway" step. They also give the public server address `173.189.88.98`, whose UDP port 7777 is forwarded to the
-  dedicated server on likux01.
+  dedicated server on Linux Box.
 
 ### Changed (1.84.1)
 
 - **Sign-in and stats are reachable from the internet.** They use the public address
-  `https://likux01.taile3c281.ts.net:8443/stats`, published with Tailscale Funnel, so playtesters off the tailnet
+  `Linux Box stats endpoint`, published with Tailscale Funnel, so playtesters off the tailnet
   can sign in. Only `/stats` is public; everything else on the host stays tailnet-only.
 - **The Google app is in production.** Any Google account can complete Google's sign-in, and the allow-list and
   invite codes decide who gets in.
@@ -2344,7 +2344,7 @@ and movement by carried weight (ADR 0052).
   - a local sweep over every profile;
   - host here, clients on the second machine over Tailscale;
   - Tailscale forced through DERP relays for a real internet path;
-  - the Linux dedicated server on likux01.
+  - the Linux dedicated server on Linux Box.
   The procedure is `docs/runbooks/wan-testing.md`.
 
 ### Added (1.78.0)
@@ -2789,7 +2789,7 @@ and movement by carried weight (ADR 0052).
   - Rotors spin, and guns fire from their muzzles.
   - `AircraftBootstrap.Build` makes the HDRP materials and the prefabs the game loads.
 - The unattended air test now turns the player toward a clear view before calling each strike, so its frames show
-  the strike. On MOD6, 1.69.0 took down 3 of 3 dummies with artillery, 2 of 3 with the strafing run, and 3 of 3 with
+  the strike. On mod6, 1.69.0 took down 3 of 3 dummies with artillery, 2 of 3 with the strafing run, and 3 of 3 with
   each helicopter.
 
 ### Added (1.69.0)
@@ -2874,7 +2874,7 @@ and movement by carried weight (ADR 0052).
   - The server counts from the death reports (now carrying who killed whom, and whether it was a headshot) and from
     relay credit: a relay taken is credited to each player on the taking side who was holding F at it.
   - The stats start again with each Uplink round.
-- **Accounts, XP and levels, on a stats service on likux01** (`tools/stats-service`, Python and SQLite, published on
+- **Accounts, XP and levels, on a stats service on Linux Box** (`tools/stats-service`, Python and SQLite, published on
   the tailnet at /stats).
   - Players sign in with Google in their browser: an installed-app sign-in with PKCE through a loopback port. The
     service checks the token with Google and keeps a 30-day session.
@@ -2901,7 +2901,7 @@ and movement by carried weight (ADR 0052).
 
 ### Fixed (1.67.1)
 
-- **The bot could not climb to the upstairs relays.** On MOD6 it climbed to within 0.2 m of the first floor and
+- **The bot could not climb to the upstairs relays.** On mod6 it climbed to within 0.2 m of the first floor and
   stalled.
   - A new PlayMode test reproduced it: a body built like the player's walks the navmesh route from the opposing
     gate to each relay. All four stuck at the foot of the stairs.
@@ -2995,7 +2995,7 @@ and movement by carried weight (ADR 0052).
     newsstands and the Deck's stairs metal.
   - Walls, floors and roofs within one building mesh are told apart per triangle.
   - An EditMode test measures the six sounds and requires every pair to differ plainly.
-- **Medium runs screen-space reflections.** A MOD6 capture showed Medium and Low at the same frame rate (390 and
+- **Medium runs screen-space reflections.** A mod6 capture showed Medium and Low at the same frame rate (390 and
   392 fps), because Medium only added contact shadows. Medium now sits between the two.
 - **Stair cores leave a full landing at both ends.** A core 1.5 m from a corner left a landing about a metre deep.
   The navmesh kept it in TOWER and lost it in BANK, which stopped the route to BANK's upstairs room on the stairs.
@@ -3015,7 +3015,7 @@ and movement by carried weight (ADR 0052).
 
 ### Fixed (1.66.1)
 
-- **LEAVE MATCH restarted the game in a loop.** On MOD6, each restarted process relaunched another within
+- **LEAVE MATCH restarted the game in a loop.** On mod6, each restarted process relaunched another within
   seconds, so no window stayed up to play. The restart passed on the old process's handles and environment.
   - It now starts the game through the shell, as Explorer would, with `-restarted` and a log of its own
     (`restart-<time>.log` in the game's data folder).
@@ -3048,7 +3048,7 @@ and movement by carried weight (ADR 0052).
 
 - **Relays could be worked from the floor above.** The reach check allowed 2.5 m of height either way, and a
   storey is 3.2 m, so standing on the floor directly over a laptop counted as being at it. The co-op bot took
-  BANK from upstairs on MOD6: logged at y 3.3 against the laptop point at 1.0.
+  BANK from upstairs on mod6: logged at y 3.3 against the laptop point at 1.0.
   - Reach is now same-floor only: feet up to 1.5 m below and 1.0 m above the point. The rule lives in
     `UplinkRules.WithinReach`, shared by the server, the prompt and the bot.
   - An enemy contests a mission relay only from the same floor.
@@ -3312,11 +3312,11 @@ for bitumen and all nine decal sets are in `docs/LICENSES.md`.
 ### Added (1.59.1)
 
 - **Git LFS is self-hosted (ADR 0021).**
-  - The large files moved from GitHub's quota to Forgejo on likux01, with 1.7 TB of RAID storage on the
+  - The large files moved from GitHub's quota to Forgejo on Linux Box, with 1.7 TB of RAID storage on the
     LAN. The code stays on GitHub, and the committed `.lfsconfig` points LFS at the new server.
   - All 41 existing objects were copied, and no history was rewritten.
   - The second machine now pulls LFS files itself with its own token, in place of the copy workaround.
-  - The LFS server is reached over HTTPS on the tailnet only, at `likux01.taile3c281.ts.net`, through
+  - The LFS server is reached over HTTPS on the tailnet only, at `Linux Box`, through
     `tailscale serve`. Forgejo listens on loopback, and the development box and the second machine are
     on the tailnet.
   - A nightly encrypted restic backup of the server goes to a USB stick, and a real restore has been verified. See `docs/runbooks/lfs-server.md`; the setup files are in `Tools/lfs-server/`.
@@ -6092,7 +6092,7 @@ is a build the updater will refuse to deliver.
   following `git add -A` because the gitignore rule it depended on had not been applied.
 - Per-user Unity editor UI state, `ProjectSettings/PackageManagerSettings.asset`, is ignored
   rather than committed, because it differs per machine.
-- PDH-MOD6 set up as the primary development machine and verified: 31 of 31 EditMode tests pass
+- mod6 set up as the primary development machine and verified: 31 of 31 EditMode tests pass
   there headless, the validation checks are clean, and git authenticates over SSH.
 - Machine responsibilities diagram, as an editable SVG and a one page PDF, in `docs/diagrams/`.
 - Contract revision 7: server-authoritative player profile and progression with saves in the first
