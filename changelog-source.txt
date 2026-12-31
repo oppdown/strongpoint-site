@@ -46,35 +46,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - PROVING GROUND's map and minimap identify its named places. The map screen supports drag panning, wheel zoom and Home reset; major place names take priority over short tags when labels are crowded.
 - Refitted Bombard, Lanner and Tine hand poses from the current MOD6 capture and weighted the fitting score toward the worst pose, keeping the focused capture within the existing 2.5 cm glove limit.
 
-Louis Tennant is drawn smaller so he fits doors and vehicles. **Not client-only: his hit boxes are the server's, so servers must be deployed with this build** (see below).
 
-### Louis's size (ADR 0105, owner's decisions of 2026-10-24 and 2026-10-25)
-
-- `LouisCharacter.VisualScale` 1.10 to 0.88: 2.50 m to 2.00 m with the helmet, taller than the soldier (1.81 m), same proportions, not widened. At 2.50 m his head went 0.30 m through a 2.2 m Crosstown doorway's lintel and 0.2 to 0.4 m through the roof of every DRAYMAN and LARKSPUR seat (`docs/perf/2026-10-24-louis-fit`). 0.70 was tried and rejected as too small. The gameplay capsule, camera and eye height are unchanged.
 - Seated in vehicles he has his own presentation so he fits without being small: hips 0.26 m lower in the DRAYMAN's four cabin seats and 0.10 m lower in the LARKSPUR, legs kept within reach so the knees bend (helmet tops 1.85 m in the DRAYMAN under a 1.90 m roof; 2.14 to 2.15 m at the LARKSPUR controls under the 2.19 m glass). In the DRAYMAN only his head and neck show in the windows.
 - His hit zones scale with the model and are not padded. Mean total hit area 0.66 of an ordinary player's (front 0.55, side 0.68, 45 degrees 0.74; lying 0.69). The owner accepted this. Hit boxes are the server's: servers need this build.
 - His walk and run clip ground speeds follow the size (0.42 and 1.54 m/s); boot sole offset and pose scale follow `VisualScale`.
 - His arms no longer run through his chest armour and pack when he holds a weapon (deepest overlap 6 to 12 cm down to 1.4 cm with a rifle, 3.7 cm for a pistol's support arm): his upper arms are stood 0.15 m forward in the weapon pose. The soldier is unchanged.
 - Lying with a rifle aimed up, the weapon no longer goes into the ground: the prone grip is lifted for a smaller body.
 - Tests that pinned the old numbers now hold the accepted ones (hit-area grid, lying area, capsule-height floor).
-- Capture tools: `LouisFitCapture` (doorway and every vehicle seat, Louis and a soldier, and a seated-presentation sweep) and `LouisInGameCapture` (arm overlap measures).
-
-### Louis's crouch walk
-
-- Louis's rifle crouch-walk now uses alternating planted-foot steps, with ground contact through stance and controlled clearance through swing, at the game's 1.3 m/s crouch speed. The 64-frame side and front-quarter previews and crouch-gait diagnostics are in `docs/perf/2026-11-03-louis-motion-preview`; all 13 focused Louis PlayMode tests pass.
-
-### Louis's standing run
-
-- At Louis's authored 1.54 m/s run speed, the rifle gait uses alternating footfalls with a 1.25 m stride, 47.5% stance, brief flight phases, and a restrained 4.5 cm peak-to-peak pelvis bounce. The 64-frame side and front-quarter MP4 previews and 60 Hz foot diagnostics are in `docs/perf/2026-11-03-louis-motion-preview`. The focused run gait test passes, and the v4 clips were independently reviewed against human running movement.
-
-### Louis's prone crawl
-
-- At the game's 1.125 m/s crawl speed, Louis alternates a low knee recovery and push while both arms drive the rifle forward and pull back. His support hand wraps the handguard in the correct direction, his feet and knees stay in separate lanes, and torso height stays steady through the cycle. The 3-second, 30 fps side and front-quarter previews and 60 Hz joint trace are in `docs/perf/2026-11-03-louis-motion-preview/prone-crawl-v14`; the focused crawl-gait and moving ground/transition checks pass, and the revised clips were independently approved against low-crawl movement.
-
 ### Per-weapon first-person hand fits
 
 - Right-hand grips and support-hand offsets are fitted per weapon across all 15 weapons, including hip, aimed, magazine-out and magazine-in poses. The support hand returns to the handguard between reload steps.
-- Captures cover Louis and both standard soldier looks across all 15 weapons. `EveryWeaponsHandsAreBoundedAgainstTheWeaponInEveryPose` checks the hand fits against each weapon model.
 
 Network fixes after the 24 October playtest. The network format is unchanged. The leave transition and the squad list are client fixes; the one-live-player-per-account rule, the scoreboard clean-up and the disconnect log are server changes that take effect when the servers are redeployed.
 
@@ -116,7 +97,6 @@ Three owner requests from the 1.99.18 playtest. The network format is unchanged 
 
 ### Soldiers stand and aim correctly (players and bots)
 
-- The imported idle and crouch clips leaned the head 19 degrees forward and left the heels in the air. A new stance correction (`SoldierStanceFix`, client-side) puts both boots flat, brings the body upright (head lean 7 degrees), and lets the soldier use the same upper-body logic as Louis: aim pitch now follows the look direction on bots and remote players, both hands stay on the weapon, and the reload hand path works. Strafing and backing up lean the chest less (7 degrees). Known: crouch walking still scurries, strafe legs are stiff (they need new clips), firing has no recoil pose, and bots publish only stand, crouch, sprint and pitch.
 - A prone body over a kerb, bank or slope is tipped to the ground and lifted until head, chest, hips and feet clear it (before, the head and rifle sank into a 0.35 m step).
 - Prone-body ground fitting ignores player and bot colliders as terrain, so nearby characters no longer lift a prone soldier away from the floor.
 
@@ -126,13 +106,8 @@ Three owner requests from the 1.99.18 playtest. The network format is unchanged 
 
 ## Version 1.99.18 (2026-10-24)
 
-A client-only fix: the first-person hands were never drawn for the Louis character (the owner's own), so no gun showed hands in play. The network format is unchanged (`WireGeneration` 0x0062), the servers stay on 1.99.16, and the minimum supported version stays 1.99.16.
 
-### First-person hands for Louis
-
-- Louis was skipped by the arms on purpose in 1.99.16 and 1.99.17 (he has no sleeves of his own in the arms mesh), so the arms silently never drew for his account on any weapon. He now gets the ordinary soldier's sleeves and gloves from his side's soldier prefab. His hands match the soldier's uniform, not his coat; a coat sleeve needs new art and is not in this release.
 - Two guard tests: every appearance on both sides yields arms, and the Lanner with all twelve attachments (Precision hold) and the Sparrow (Pistol hold) draw at the hip.
-
 ## Version 1.99.17 (2026-10-23)
 
 A client-only update: the first-person hands read as hands, and the scope mirage no longer goes black. The network format is unchanged (`WireGeneration` 0x0062) and the servers stay on 1.99.16; the minimum supported version stays 1.99.16, so nobody is forced to update.
@@ -469,9 +444,6 @@ layouts, stairs and storeys are unchanged. Measured before and after counts per 
   searching the body moves the spare rounds onto it. Enemies and bots never carry one.
 - **The structure system's `Launcher` category now has a weapon.** `ExplosiveCategory` maps a round to its structure damage category (a launcher round is `Launcher`, 12.7 and 8.6 mm rounds and slugs are
   `HeavyRound`, the rest `SmallArms`); a test shows it holing a stud partition and only pitting brick. Nothing in the game reads it yet: the Bombard does not damage walls until the destruction work's stage 1.
-- **Model, sound, drop.** A model from boxes and tubes (`art/blender/weapons/launcher-bombard.py`; four flat materials copied from the greybox material; no texture), the shotgun's report pitched down, the
-  existing grenade explosion, and the dropped-gun drawing lie it flat on the ground like every gun. Checked in a stand-in soldier's and in Louis's hands against the Halberd, the Bellows and the Sparrow, and in the
-  first-person view at the hip and aimed (front post on the target).
 - Network format: no new message, RPC, variable or object; `WireGeneration` is not bumped. One spare bit of the own-impact shot form's flag byte now says "went off here" (a reader that does not know it draws the
   impact as before); a launcher's round is flown at its own speed on a client, not the wire's speed code (which starts at 260 m/s). A 1.99.11 client would see the round fly and hear nothing of the burst.
 - Tests: EditMode `LauncherTests` (26: data, ballistics, blast table, category mapping, kits, loadout refusal, enemies, the wire bit), hosted PlayMode `LauncherHostedPlayTests` (6: the real keys, aim point and
@@ -489,9 +461,6 @@ layouts, stairs and storeys are unchanged. Measured before and after counts per 
   being dragged, or with a hold in hand (a charge being set, a treatment, a revive, a drag): the key does nothing and nothing is cancelled. The owner and the server run the same step, so there is no desync.
 - **Weapons and view.** Firing, aiming, reloading and switching work prone. Recoil x0.85 and sway x0.6 (in place of the crouch's 0.7, and multiplying with the Assault's Steady once each); the view looks no lower than 20 degrees
   or higher than 70 so the muzzle cannot dig in; the held weapon lifts and tips up at the hip. A crawl is quiet (a third of a creep's footstep, its own stride) and lying down and getting up have a short built sound.
-- **The body.** The soldier and Louis lie flat on the ground, head up, on their elbows with the weapon forward, crawl with the knees and shoulders working, and go down and come up as a dive and a push. The soldier's own lying
-  clip put the body and the rifle below the floor, so the soldier is posed by code over his clips, as Louis is. Other players see it: the stance rides the existing body pose and stance word. The hit boxes follow the lying
-  skeleton: a lying player is about half a crouched player's size head-on and nearly a crouched player's from the side (tables in ADR 0109); zones and damage are unchanged.
 - **Enemies and bots** never go prone, and now aim at a lying player's back instead of over it, hear a crawl from 1.5 m, and see the lying head.
 - **Tutorial.** A PRONE step after CROUCH (15 steps, 18 for a Medic), skippable.
 - Network format: nothing added (the pose already carried prone; the input says it with sprint and crouch together; the stance word uses a spare bit). `WireGeneration` is not bumped: a 1.99.10 client misreads the stance,
@@ -499,7 +468,6 @@ layouts, stairs and storeys are unchanged. Measured before and after counts per 
 
 ## Version 1.99.10 (2026-10-12)
 
-Release of the combined work of the 1.99.9 branches and the Louis character (1.99.9 was never published). The network format is now `WireGeneration` 0x005D (signed identity tokens in the connection), so older clients must update: the minimum supported version is 1.99.10.
 
 ### Verified accounts and everything else in this release
 
@@ -641,23 +609,9 @@ the two are meant to ship together (ADR 0105).
 
 #### Added (1.99.10)
 
-- **Louis Tennant, the owner's player character (ADR 0105).** The owner's hand-made tall, thin soldier (Blender pass 52: 119k triangles, 38 face shapes, 19 clips, five atlases) is imported under `Assets/Art/Models/Characters/LouisTennant/`
-  with his GUIDs kept, and drawn by the game's own character presenter as that one account's body. The server decides from the account it can prove (`AppearanceRules`, owner id declared once, deny unless verified) and publishes the
-  choice in one replicated byte, so every player sees that player as Louis, in his gear and with his animations, and nobody else can pick him, get him by default, or see him on a bot. On this branch alone no account can be verified, so
-  nobody is Louis in a build until the verified-accounts work is merged and `PlayerAppearanceSource.VerifiedAccountOf` is switched to its token (a test-only, editor-only override drives the tests).
-  His Generic rig is read through a bone-name map; his Animator controller (Idle, Walk, Run, Jump, and a masked face layer) is built by `LouisGameBuilder`; crouch, prone, seats, aim, the weapon hold, reloads and the hit reaction are the stand-in's
-  procedural pose laid on his bones; his fingers close from his own `HandGrip` clip. Details, limits and the numbers: `docs/decisions/0105-louis-tennant-account-character.md`, `docs/characters/louis.md`.
-- **Hit boxes fitted to his body.** His hit boxes (the 17 standard zones and one for his pack) are the tight envelope of his own drawn mesh (`LouisHitFit`), baked into his prefab, not the standard table's wider boxes: a shot beside his shoulder misses
-  (a test aims at 4 cm and 12 cm outside the drawn edge). His gameplay capsule and camera are the standard ones. Headshot zones and damage are unchanged (a hosted test shoots him and an ordinary player with the same round). Measured by a grid of rays, his total hit
-  area is 0.997 of an ordinary player's on average over 18 poses and views (front 0.81, side 1.04, 45 degrees 1.11; lowest 0.77, highest 1.27); he is drawn at `VisualScale` 1.10, the owner's model scaled up uniformly with its zones to get there, and no zone is wider than the drawn mesh (ADR 0105 section 3).
-- `LouisHeadFollow` keeps his helmet, face, hair and straps (a control chain, not skinned to the head) on his head under any pose; `LouisCharacter.AlignBore` turns the game's weapon models onto his hand's axes; `LouisPoseHygiene` stops the Medic's haul sinking his pelvis
-  (his clips leave bones the posers add to); his drag keeps the top of his long head off the ground; his crouch bends deeper (his legs are shorter). Each is for his body only.
-- Captures of him in the game (idle, walk, run, sprint, aiming, crouched, prone, dragged and dragging, fallen, beside a soldier) and the hit-area tables are in `docs/perf/2026-10-12-louis-in-game/`.
 
 #### Not done (1.99.10)
 
-- No decimated or second mesh level (a two-level `LODGroup` that drops only the small face and detail meshes); no Louis-specific texture limit for the Medium tier; the whole-match memory and frame-time gates with him in a match; strafe clips; the emote adapter is
-  written but not compiled until the radial-wheel branch is merged (`LouisEmotes.cs.txt`).
 
 ## Version 1.99.8 (2026-10-12)
 
