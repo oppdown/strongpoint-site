@@ -4,6 +4,36 @@ All notable changes to this project are documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## Version 1.99.22 (2026-12-29)
+
+### Maps, Environment & Foliage
+
+- Added `MOUT_Drydock` and `MOUT_Theater20k` with Reaper strike stations, Drone Ops posts, and 6 km × 6 km terrain.
+- Wired multi-variant Blender 5.2 foliage FBXs (`Assets/Art/Models/Foliage/*.fbx`) into `Theater20kBuilder` and `BridgeFlora`, replacing legacy corridor trees and procedural tree, bush, and log meshes.
+- Fixed `MOUT_Theater20k_Sky.asset` HDRP VolumeProfile serialization (`VisualEnvironment`, `PhysicallyBasedSky`, `Fog`, `Exposure`, `HDAdditionalLightData`), bumped terrain tile resolution to `257` / `256` (`3.9 m` per texel), and converted `BuildWoodenShed` / `BuildShippingContainer` into hollow enterable structures.
+- Wired `prop_cargo_lorry.fbx`, `prop_civilian_bus.fbx`, and `prop_quay_bollard_barrier.fbx` into `DrydockEnvironmentArchitect` and `Theater20kSectorBuildings`.
+- Merged `MapScreen` label filtering, Farrier primary loadout restriction, `DoorDirector` crosshair raycast, Bridge/Crosstown architectural fixes, and interior debris refinements.
+
+### Tutorial, Controls, Vehicles, Weapons & Observation
+
+- Overhauled the Tutorial into a walled 6-bay compound with controller-friendly movement checks, 60-second scored range reset, Bay 5/6 role stations, and sequential Phase 2 Proving Ground stages for Marksman/Spotter, the Drayman course, and Larkspur handling.
+- Added a 6-page Loadout Wizard with flush chest armor and arms-down preview pose, overhand/underhand/cook grenade flow, `1–6` and `Hold C` vehicle seat selection, Larkspur `H` Altitude Hold, dynamic rope-safe door gunners, Impact drone mouse smoothing, and mag-in-hand reload.
+- Overhauled Drayman and Larkspur interiors and exteriors and aligned Sparrow/Farrier grips and magazines.
+- Enabled all roles to place, rotate, and relocate sensor cameras on walls, ceilings, and floors with teammate pickup owner notifications.
+- Added night lighting, UI, headshot, and armor-break sound effects, plus expanded audio and graphics settings.
+
+## Version 1.99.21 (2026-12-05)
+
+### Playtest fixes
+
+- Fixed operator monogram and loadout text rendering, sling eligibility, bridge geometry and doors, armor torso fit, boot soles, and enemy return fire.
+- Refined soldier boots to match the coyote-tan tactical boot reference: tonal tapered midsole/outsole with toe bumper and lugged tread, fuller toe box, 8-station lacing, padded tongue, Cordura side quarter panels with webbing support ribs, distant-LOD trim simplification, and re-baked `soldier_male_a` / `soldier_male_b` uniform atlases.
+- Added `DroneOpsPost_South` and `DroneOpsPost_North` to `MOUT_BridgePvp` and `MOUT_BridgeCoop`, updated `LoadoutWarnings.MapsWithDronePosts`, and refreshed `ShotClipTable.cs` for `pistol9_supp_02`.
+
+### Audio
+
+- Replaced suppressed pistol take 2 with the user-approved, shorter-tail variation.
+
 ## Version 1.99.20 (2026-12-30)
 
 ### VFX and UI art
