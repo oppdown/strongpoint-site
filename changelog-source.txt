@@ -11,7 +11,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Rolled out the new **18-server dedicated layout**: two rotating all-map servers (**PVP — ALL MAPS & MODES** across Uplink, Sabotage, and Skirmish; **CO-OP — ALL MAPS** across Crosstown, Bridge, and Drydock), **Proving Ground**, plus 15 dedicated per-map × per-mode servers.
 - Added an empty-server 10 Hz sleep idle throttle so idle dedicated servers use minimal CPU and immediately return to 60 Hz when a player connects.
 - Fixed the Crosstown NGO `ClientLoadedSynchronization` scene-sync disconnect during map rotations by deferring duplicate `NetworkManager` cleanup until after NGO sync completes.
-- Added a `"RETURNING TO LOBBY..."` transition message when leaving a match, live XP/profile updates without restarting, automatic vehicle unseating on round/match restart, and hidden collision-proxy (`COL_`) meshes on held and dropped weapons.
+- Added a centered `"RETURNING TO LOBBY"` animated transition screen when leaving a match, live XP/profile updates without restarting, automatic vehicle unseating on round/match restart, and hidden collision-proxy (`COL_`) meshes on held and dropped weapons.
 
 ### Maps, Environment, PBR Materials & Props
 
@@ -19,7 +19,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Wired multi-variant Blender 5.2 foliage FBXs (`Assets/Art/Models/Foliage/*.fbx`) into `Theater20kBuilder` and `BridgeFlora`, replacing legacy corridor trees and procedural tree/bush/log meshes, and excluded Trailhead Cabin and Drone Ops posts from Bridge foliage placement.
 - Tuned `MOUT_Drydock` daylight exposure and indirect lighting to remove overexposed whitewash, and applied shared weathered concrete PBR materials to Bridge roadblocks and barriers.
 - Fixed `MOUT_Theater20k_Sky.asset` HDRP VolumeProfile serialization (`VisualEnvironment`, `PhysicallyBasedSky`, `Fog`, `Exposure`, `HDAdditionalLightData`), bumped terrain tile resolution to `257` / `256` (`3.9 m` per texel), and converted `BuildWoodenShed` / `BuildShippingContainer` into hollow enterable structures.
-- Integrated shared building/vehicle PBR textures (102 materials across painted metal, rubber, masonry, concrete, wood face/end-grain, and sheet goods), fuel drums with fluid/paint label variants, rotary drum pump, plastic drums, Jerry cans, wooden forklift pallets, cargo lorry, civilian bus, and quay bollards.
+- Integrated shared building/vehicle PBR textures (102 materials across painted metal, rubber, masonry, concrete, wood face/end-grain, and sheet goods), SairaStencilOne fuel drums with fluid/paint label variants, metal-masked wooden supply crates, rotary drum pump, plastic drums, Jerry cans, wooden forklift pallets with randomized olive-metal supply cans (ammo, field dressings, grenades), and permanent AAA civilian bus, cargo lorry, and quay bollard static cover across maps.
+- Completed the 3-agent interior, doors/windows, and placement audit pass: furnished bare rooms, varied storage racks, enclosed toilet stalls, flush pedestal sinks, crisp front-facing filing cabinets, upright wall corkboards, removed stairwell doors, set single-room doors to swing inward, sealed door-jamb gaps and lintel flicker, cleared window-frame bricks, broke up repeated wall tiling, and added an automated project-wide asset placement audit (`AssetPlacementAudit`).
 
 ### Weapons, Throwables & Vehicles
 
@@ -28,7 +29,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Pushed Lewis's first-person pistol grip and ADS relief further from the camera, fixed ADS looking-down weapon clipping, aligned Sparrow/Farrier magazines, and added right-mouse-button zoom for the Drayman roof gunner.
 - Overhauled Drayman and Larkspur interiors and exteriors, added `1–6` and `Hold C` vehicle seat selection, Larkspur `H` Altitude Hold, and rope-safe door gunners.
 
+### Medical, 8-Zone Wounds & Self-Bandaging
+
+- Added the **3D Rotatable 8-Zone Medical & Wound Inspection screen (`H` key)** tracking `Head`, `Torso`, `Left Arm`, `Right Arm`, `Groin`, `Buttocks`, `Left Leg`, and `Right Leg` with bone-anchored 3D wound and field-dressing markers on the 3D operator (`FRONT / BACK / LEFT / RIGHT` camera snaps + 360° drag rotation).
+- Added **self-bandaging for all players** (2 field dressings per life for infantry; 4 for Medics plus 3 Trauma Kit charges), a **Medic `PATIENT` toggle** for inspecting and treating nearby teammates in 3D, and realistic fall-bleed probability (15% chance on minor falls instead of 100%).
+- Replaced the heavy red screen border when bleeding with a subtle edge tint and compact bottom-center tactical status pills (`BLEEDING` and `INJURED — PRESS [H] FOR MEDICAL MENU`).
+
 ### Drones, Observation, HUD, Audio & Rules
+
+- Upgraded burning Drayman/fire audio to a seamless 9-second layered flame roar and natural crackle loop, added a live on-screen cooldown prompt when pressing `X` during Breacher Shoulder Charge cooldown, and skipped Tutorial Step 8 for Squad Lead, Signaller, and Drone Operator so it cannot soft-lock.
 
 - Fixed magenta HDRP materials on Sensor Camera `[5]` placement previews and Bomber drone bombs.
 - Improved Tether drone gimbal view (hiding the drone's own belly/rotors while watching) and enlarged its destructible hitbox; added `Left Shift` speed boost for Impact and Bomber drones; switched Impact drone altitude from mouse-Y to keyboard (`Space`/`Ctrl`).
